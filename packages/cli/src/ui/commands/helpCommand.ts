@@ -6,12 +6,13 @@
 
 import { CommandKind, SlashCommand } from './types.js';
 import { MessageType, type HistoryItemHelp } from '../types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const helpCommand: SlashCommand = {
   name: 'help',
   altNames: ['?'],
   kind: CommandKind.BUILT_IN,
-  description: '显示漏洞索隐的帮助信息',
+  description: getCommandDescription('help'),
   action: async (context) => {
     const helpItem: Omit<HistoryItemHelp, 'id'> = {
       type: MessageType.HELP,

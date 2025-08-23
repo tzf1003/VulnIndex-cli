@@ -10,10 +10,11 @@ import {
   SlashCommand,
   SlashCommandActionReturn,
 } from './types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const copyCommand: SlashCommand = {
   name: 'copy',
-  description: '复制上次结果或代码片段到剪贴板',
+  description: getCommandDescription('copy'),
   kind: CommandKind.BUILT_IN,
   action: async (context, _args): Promise<SlashCommandActionReturn | void> => {
     const chat = await context.services.config?.getGeminiClient()?.getChat();

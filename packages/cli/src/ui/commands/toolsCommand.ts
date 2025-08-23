@@ -10,10 +10,11 @@ import {
   CommandKind,
 } from './types.js';
 import { MessageType } from '../types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const toolsCommand: SlashCommand = {
   name: 'tools',
-  description: '列出可用的漏洞索隐CLI工具',
+  description: getCommandDescription('tools'),
   kind: CommandKind.BUILT_IN,
   action: async (context: CommandContext, args?: string): Promise<void> => {
     const subCommand = args?.trim();

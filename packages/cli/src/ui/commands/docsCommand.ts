@@ -12,10 +12,11 @@ import {
   CommandKind,
 } from './types.js';
 import { MessageType } from '../types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const docsCommand: SlashCommand = {
   name: 'docs',
-  description: '在浏览器中打开完整的漏洞索隐CLI文档',
+  description: getCommandDescription('docs'),
   kind: CommandKind.BUILT_IN,
   action: async (context: CommandContext): Promise<void> => {
     const docsUrl = 'https://goo.gle/gemini-cli-docs';

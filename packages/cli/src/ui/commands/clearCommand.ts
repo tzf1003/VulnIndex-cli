@@ -6,10 +6,11 @@
 
 import { uiTelemetryService } from '@vulnindex/vulnindex-cli-core';
 import { CommandKind, SlashCommand } from './types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const clearCommand: SlashCommand = {
   name: 'clear',
-  description: '清除屏幕和对话历史',
+  description: getCommandDescription('clear'),
   kind: CommandKind.BUILT_IN,
   action: async (context, _args) => {
     const geminiClient = context.services.config?.getGeminiClient();

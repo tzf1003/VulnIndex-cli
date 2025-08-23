@@ -6,11 +6,12 @@
 
 import { HistoryItemCompression, MessageType } from '../types.js';
 import { CommandKind, SlashCommand } from './types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const compressCommand: SlashCommand = {
   name: 'compress',
   altNames: ['summarize'],
-  description: '通过摘要替换来压缩上下文。',
+  description: getCommandDescription('compress'),
   kind: CommandKind.BUILT_IN,
   action: async (context) => {
     const { ui } = context;

@@ -9,10 +9,11 @@ import {
   type OpenDialogActionReturn,
   type SlashCommand,
 } from './types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const editorCommand: SlashCommand = {
   name: 'editor',
-  description: '设置外部编辑器偏好',
+  description: getCommandDescription('editor'),
   kind: CommandKind.BUILT_IN,
   action: (): OpenDialogActionReturn => ({
     type: 'dialog',

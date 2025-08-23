@@ -21,7 +21,7 @@ export type TranslationKey = keyof TranslationData;
 
 // 嵌套键的类型
 type NestedKeyOf<ObjectType> = {
-  [Key in keyof ObjectType & (string | number)]: ObjectType[Key] extends Record<string, any>
+  [Key in keyof ObjectType & (string | number)]: ObjectType[Key] extends Record<string, unknown>
     ? `${Key}.${NestedKeyOf<ObjectType[Key]>}`
     : Key;
 }[keyof ObjectType & (string | number)];
@@ -58,12 +58,12 @@ export function getCurrentLocale(): SupportedLocale {
  */
 export function t(path: string, params?: Record<string, string | number>): string {
   const keys = path.split('.');
-  let current: any = translations[currentLocale];
+  let current: unknown = translations[currentLocale];
   
   // 沿着路径遍历翻译对象
   for (const key of keys) {
     if (current && typeof current === 'object' && key in current) {
-      current = current[key];
+      current = (current as Record<string, unknown>)[key];
     } else {
       console.warn(`Translation not found for path: ${path}`);
       return path; // 返回原始路径作为回退
@@ -77,9 +77,9 @@ export function t(path: string, params?: Record<string, string | number>): strin
   
   // 如果有参数，替换模板中的占位符
   if (params && typeof current === 'string') {
-    return current.replace(/\{(\w+)\}/g, (match, key) => {
-      return key in params ? String(params[key]) : match;
-    });
+    return current.replace(/\{(\w+)\}/g, (match, key) => 
+      key in params ? String(params[key]) : match
+    );
   }
   
   return current;

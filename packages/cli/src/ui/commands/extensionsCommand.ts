@@ -10,10 +10,11 @@ import {
   CommandKind,
 } from './types.js';
 import { MessageType } from '../types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const extensionsCommand: SlashCommand = {
   name: 'extensions',
-  description: '列出活跃的扩展',
+  description: getCommandDescription('extensions'),
   kind: CommandKind.BUILT_IN,
   action: async (context: CommandContext): Promise<void> => {
     const activeExtensions = context.services.config

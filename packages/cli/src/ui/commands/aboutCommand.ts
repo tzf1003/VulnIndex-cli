@@ -8,10 +8,11 @@ import { getCliVersion } from '../../utils/version.js';
 import { CommandKind, SlashCommand } from './types.js';
 import process from 'node:process';
 import { MessageType, type HistoryItemAbout } from '../types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const aboutCommand: SlashCommand = {
   name: 'about',
-  description: '显示版本信息',
+  description: getCommandDescription('about'),
   kind: CommandKind.BUILT_IN,
   action: async (context) => {
     const osVersion = process.platform;

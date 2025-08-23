@@ -5,10 +5,11 @@
  */
 
 import { CommandKind, OpenDialogActionReturn, SlashCommand } from './types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const privacyCommand: SlashCommand = {
   name: 'privacy',
-  description: '显示隐私声明',
+  description: getCommandDescription('privacy'),
   kind: CommandKind.BUILT_IN,
   action: (): OpenDialogActionReturn => ({
     type: 'dialog',

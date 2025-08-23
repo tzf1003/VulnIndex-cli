@@ -5,10 +5,11 @@
  */
 
 import { CommandKind, SlashCommand } from './types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const vimCommand: SlashCommand = {
   name: 'vim',
-  description: '切换vim模式开关',
+  description: getCommandDescription('vim'),
   kind: CommandKind.BUILT_IN,
   action: async (context, _args) => {
     const newVimState = await context.ui.toggleVimEnabled();

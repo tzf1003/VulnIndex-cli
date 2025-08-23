@@ -6,11 +6,12 @@
 
 import { formatDuration } from '../utils/formatters.js';
 import { CommandKind, type SlashCommand } from './types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const quitCommand: SlashCommand = {
   name: 'quit',
   altNames: ['exit'],
-  description: '退出命令行工具',
+  description: getCommandDescription('quit'),
   kind: CommandKind.BUILT_IN,
   action: (context) => {
     const now = Date.now();

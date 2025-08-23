@@ -5,10 +5,11 @@
  */
 
 import { CommandKind, type SlashCommand } from './types.js';
+import { getCommandDescription } from '../../i18n/index.js';
 
 export const corgiCommand: SlashCommand = {
   name: 'corgi',
-  description: '切换柯基模式。',
+  description: getCommandDescription('corgi'),
   kind: CommandKind.BUILT_IN,
   action: (context, _args) => {
     context.ui.toggleCorgiMode();

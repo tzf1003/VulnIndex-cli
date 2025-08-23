@@ -7,22 +7,23 @@
 import {
   getErrorMessage,
   loadServerHierarchicalMemory,
-} from '@google/gemini-cli-core';
+} from '@vulnindex/vulnindex-cli-core';
 import { MessageType } from '../types.js';
 import {
   CommandKind,
   SlashCommand,
   SlashCommandActionReturn,
 } from './types.js';
+import { getCommandDescription, getSubCommandDescription, getMemoryMessage, getUsageText } from '../../i18n/index.js';
 
 export const memoryCommand: SlashCommand = {
   name: 'memory',
-  description: 'Commands for interacting with memory.',
+  description: getCommandDescription('memory'),
   kind: CommandKind.BUILT_IN,
   subCommands: [
     {
       name: 'show',
-      description: 'Show the current memory contents.',
+      description: getSubCommandDescription('memory', 'show'),
       kind: CommandKind.BUILT_IN,
       action: async (context) => {
         const memoryContent = context.services.config?.getUserMemory() || '';
@@ -30,8 +31,8 @@ export const memoryCommand: SlashCommand = {
 
         const messageContent =
           memoryContent.length > 0
-            ? `Current memory content from ${fileCount} file(s):\n\n---\n${memoryContent}\n---`
-            : 'Memory is currently empty.';
+            ? getMemoryMessage('currentContent', { fileCount: fileCount.toString(), content: memoryContent })
+            : getMemoryMessage('empty');
 
         context.ui.addItem(
           {
@@ -44,21 +45,21 @@ export const memoryCommand: SlashCommand = {
     },
     {
       name: 'add',
-      description: 'Add content to the memory.',
+      description: getSubCommandDescription('memory', 'add'),
       kind: CommandKind.BUILT_IN,
       action: (context, args): SlashCommandActionReturn | void => {
         if (!args || args.trim() === '') {
           return {
             type: 'message',
             messageType: 'error',
-            content: 'Usage: /memory add <text to remember>',
+            content: getUsageText('memoryAdd'),
           };
         }
 
         context.ui.addItem(
           {
             type: MessageType.INFO,
-            text: `Attempting to save to memory: "${args.trim()}"`,
+            text: getMemoryMessage('attemptingSave', { fact: args.trim() }),
           },
           Date.now(),
         );
@@ -72,13 +73,13 @@ export const memoryCommand: SlashCommand = {
     },
     {
       name: 'refresh',
-      description: 'Refresh the memory from the source.',
+      description: getSubCommandDescription('memory', 'refresh'),
       kind: CommandKind.BUILT_IN,
       action: async (context) => {
         context.ui.addItem(
           {
             type: MessageType.INFO,
-            text: 'Refreshing memory from source files...',
+            text: getMemoryMessage('refreshing'),
           },
           Date.now(),
         );

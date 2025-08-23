@@ -27,7 +27,7 @@ import {
   EditTool,
   WriteFileTool,
   MCPServerConfig,
-} from '@google/gemini-cli-core';
+} from '@vulnindex/vulnindex-cli-core';
 import { Settings } from './settings.js';
 
 import { Extension, annotateActiveExtensions } from './extension.js';
@@ -77,11 +77,11 @@ export interface CliArgs {
 
 export async function parseArguments(): Promise<CliArgs> {
   const yargsInstance = yargs(hideBin(process.argv))
-    .scriptName('gemini')
+    .scriptName('vulnindex')
     .usage(
-      'Usage: gemini [options] [command]\n\nGemini CLI - Launch an interactive CLI, use -p/--prompt for non-interactive mode',
+      'Usage: vulnindex [options] [command]\n\n漏洞索隐 (VulnIndex) - 启动交互式AI安全测试工具，使用 -p/--prompt 进行非交互模式',
     )
-    .command('$0', 'Launch Gemini CLI', (yargsInstance) =>
+    .command('$0', '启动漏洞索隐工具', (yargsInstance) =>
       yargsInstance
         .option('model', {
           alias: 'm',

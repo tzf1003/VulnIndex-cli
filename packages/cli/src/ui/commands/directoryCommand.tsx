@@ -8,7 +8,8 @@ import { SlashCommand, CommandContext, CommandKind } from './types.js';
 import { MessageType } from '../types.js';
 import * as os from 'os';
 import * as path from 'path';
-import { loadServerHierarchicalMemory } from '@google/gemini-cli-core';
+import { loadServerHierarchicalMemory } from '@vulnindex/vulnindex-cli-core';
+import { getCommandDescription, getSubCommandDescription, getErrorMessage, getSystemMessage } from '../../i18n/index.js';
 
 export function expandHomeDir(p: string): string {
   if (!p) {
@@ -26,13 +27,12 @@ export function expandHomeDir(p: string): string {
 export const directoryCommand: SlashCommand = {
   name: 'directory',
   altNames: ['dir'],
-  description: 'Manage workspace directories',
+  description: getCommandDescription('directory'),
   kind: CommandKind.BUILT_IN,
   subCommands: [
     {
       name: 'add',
-      description:
-        'Add directories to the workspace. Use comma to separate multiple paths',
+      description: getSubCommandDescription('directory', 'add'),
       kind: CommandKind.BUILT_IN,
       action: async (context: CommandContext, args: string) => {
         const {
@@ -45,7 +45,7 @@ export const directoryCommand: SlashCommand = {
           addItem(
             {
               type: MessageType.ERROR,
-              text: 'Configuration is not available.',
+              text: getErrorMessage('configNotAvailable'),
             },
             Date.now(),
           );
@@ -62,7 +62,7 @@ export const directoryCommand: SlashCommand = {
           addItem(
             {
               type: MessageType.ERROR,
-              text: 'Please provide at least one path to add.',
+              text: getErrorMessage('providePath'),
             },
             Date.now(),
           );
@@ -73,8 +73,7 @@ export const directoryCommand: SlashCommand = {
           return {
             type: 'message' as const,
             messageType: 'error' as const,
-            content:
-              'The /directory add command is not supported in restrictive sandbox profiles. Please use --include-directories when starting the session instead.',
+            content: getErrorMessage('restrictiveSandboxDir'),
           };
         }
 
@@ -87,7 +86,7 @@ export const directoryCommand: SlashCommand = {
             added.push(pathToAdd.trim());
           } catch (e) {
             const error = e as Error;
-            errors.push(`Error adding '${pathToAdd.trim()}': ${error.message}`);
+            errors.push(getErrorMessage('errorAdding', { path: pathToAdd.trim(), error: error.message }));
           }
         }
 
@@ -114,12 +113,12 @@ export const directoryCommand: SlashCommand = {
           addItem(
             {
               type: MessageType.INFO,
-              text: `Successfully added GEMINI.md files from the following directories if there are:\n- ${added.join('\n- ')}`,
+              text: getSystemMessage('addedGeminiFiles', { directories: added.join('\n- ') }),
             },
             Date.now(),
           );
         } catch (error) {
-          errors.push(`Error refreshing memory: ${(error as Error).message}`);
+          errors.push(getErrorMessage('errorRefreshingMemory', { error: (error as Error).message }));
         }
 
         if (added.length > 0) {
@@ -130,7 +129,7 @@ export const directoryCommand: SlashCommand = {
           addItem(
             {
               type: MessageType.INFO,
-              text: `Successfully added directories:\n- ${added.join('\n- ')}`,
+              text: getSystemMessage('addedDirectories', { directories: added.join('\n- ') }),
             },
             Date.now(),
           );
@@ -147,7 +146,7 @@ export const directoryCommand: SlashCommand = {
     },
     {
       name: 'show',
-      description: 'Show all directories in the workspace',
+      description: getSubCommandDescription('directory', 'list'),
       kind: CommandKind.BUILT_IN,
       action: async (context: CommandContext) => {
         const {
@@ -158,7 +157,7 @@ export const directoryCommand: SlashCommand = {
           addItem(
             {
               type: MessageType.ERROR,
-              text: 'Configuration is not available.',
+              text: getErrorMessage('configNotAvailable'),
             },
             Date.now(),
           );
@@ -170,7 +169,7 @@ export const directoryCommand: SlashCommand = {
         addItem(
           {
             type: MessageType.INFO,
-            text: `Current workspace directories:\n${directoryList}`,
+            text: getSystemMessage('currentWorkspaceDirectories', { directories: directoryList }),
           },
           Date.now(),
         );

@@ -15,7 +15,7 @@ import {
   ToolExecuteConfirmationDetails,
   ToolMcpConfirmationDetails,
   Config,
-} from '@google/gemini-cli-core';
+} from '@vulnindex/vulnindex-cli-core';
 import {
   RadioButtonSelect,
   RadioSelectItem,

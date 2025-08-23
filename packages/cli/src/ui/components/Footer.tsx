@@ -7,7 +7,7 @@
 import React from 'react';
 import { Box, Text } from 'ink';
 import { theme } from '../semantic-colors.js';
-import { shortenPath, tildeifyPath } from '@google/gemini-cli-core';
+import { shortenPath, tildeifyPath } from '@vulnindex/vulnindex-cli-core';
 import { ConsoleSummaryDisplay } from './ConsoleSummaryDisplay.js';
 import process from 'node:process';
 import path from 'node:path';
@@ -15,6 +15,7 @@ import Gradient from 'ink-gradient';
 import { MemoryUsageDisplay } from './MemoryUsageDisplay.js';
 import { ContextUsageDisplay } from './ContextUsageDisplay.js';
 import { DebugProfiler } from './DebugProfiler.js';
+import { getSystemMessage } from '../../i18n/index.js';
 
 import { useTerminalSize } from '../hooks/useTerminalSize.js';
 import { isNarrowWidth } from '../utils/isNarrowWidth.js';
@@ -102,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({
         paddingTop={isNarrow ? 1 : 0}
       >
         {isTrustedFolder === false ? (
-          <Text color={theme.status.warning}>untrusted</Text>
+          <Text color={theme.status.warning}>{getSystemMessage('untrusted')}</Text>
         ) : process.env['SANDBOX'] &&
           process.env['SANDBOX'] !== 'sandbox-exec' ? (
           <Text color="green">
@@ -110,14 +111,14 @@ export const Footer: React.FC<FooterProps> = ({
           </Text>
         ) : process.env['SANDBOX'] === 'sandbox-exec' ? (
           <Text color={theme.status.warning}>
-            macOS Seatbelt{' '}
+            {getSystemMessage('macOSSeatbelt')}{' '}
             <Text color={theme.text.secondary}>
               ({process.env['SEATBELT_PROFILE']})
             </Text>
           </Text>
         ) : (
           <Text color={theme.status.error}>
-            no sandbox <Text color={theme.text.secondary}>(see /docs)</Text>
+            {getSystemMessage('noSandbox')} <Text color={theme.text.secondary}>{getSystemMessage('seeDocsLink')}</Text>
           </Text>
         )}
       </Box>

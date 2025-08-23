@@ -13,7 +13,7 @@ import {
 
 export const copyCommand: SlashCommand = {
   name: 'copy',
-  description: 'Copy the last result or code snippet to clipboard',
+  description: '复制上次结果或代码片段到剪贴板',
   kind: CommandKind.BUILT_IN,
   action: async (context, _args): Promise<SlashCommandActionReturn | void> => {
     const chat = await context.services.config?.getGeminiClient()?.getChat();
@@ -28,7 +28,7 @@ export const copyCommand: SlashCommand = {
       return {
         type: 'message',
         messageType: 'info',
-        content: 'No output in history',
+        content: '历史记录中没有输出',
       };
     }
     // Extract text from the parts
@@ -44,7 +44,7 @@ export const copyCommand: SlashCommand = {
         return {
           type: 'message',
           messageType: 'info',
-          content: 'Last output copied to the clipboard',
+          content: '上次输出已复制到剪贴板',
         };
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
@@ -53,14 +53,14 @@ export const copyCommand: SlashCommand = {
         return {
           type: 'message',
           messageType: 'error',
-          content: 'Failed to copy to the clipboard.',
+          content: '复制到剪贴板失败。',
         };
       }
     } else {
       return {
         type: 'message',
         messageType: 'info',
-        content: 'Last AI output contains no text to copy.',
+        content: '上次AI输出没有可复制的文本。',
       };
     }
   },

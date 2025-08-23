@@ -10,7 +10,7 @@ import { CommandKind, SlashCommand } from './types.js';
 export const compressCommand: SlashCommand = {
   name: 'compress',
   altNames: ['summarize'],
-  description: 'Compresses the context by replacing it with a summary.',
+  description: '通过摘要替换来压缩上下文。',
   kind: CommandKind.BUILT_IN,
   action: async (context) => {
     const { ui } = context;
@@ -18,7 +18,7 @@ export const compressCommand: SlashCommand = {
       ui.addItem(
         {
           type: MessageType.ERROR,
-          text: 'Already compressing, wait for previous request to complete',
+          text: '已在压缩中，请等待前一个请求完成',
         },
         Date.now(),
       );
@@ -56,7 +56,7 @@ export const compressCommand: SlashCommand = {
         ui.addItem(
           {
             type: MessageType.ERROR,
-            text: 'Failed to compress chat history.',
+            text: '压缩聊天记录失败。',
           },
           Date.now(),
         );
@@ -65,7 +65,7 @@ export const compressCommand: SlashCommand = {
       ui.addItem(
         {
           type: MessageType.ERROR,
-          text: `Failed to compress chat history: ${
+          text: `压缩聊天记录失败：${
             e instanceof Error ? e.message : String(e)
           }`,
         },

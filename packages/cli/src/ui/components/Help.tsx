@@ -8,6 +8,7 @@ import React from 'react';
 import { Box, Text } from 'ink';
 import { Colors } from '../colors.js';
 import { SlashCommand } from '../commands/types.js';
+import { getHelpText } from '../../i18n/index.js';
 
 interface Help {
   commands: readonly SlashCommand[];
@@ -23,27 +24,27 @@ export const Help: React.FC<Help> = ({ commands }) => (
   >
     {/* Basics */}
     <Text bold color={Colors.Foreground}>
-      Basics:
+      {getHelpText('basics')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
-        Add context
+        {getHelpText('addContext')}
       </Text>
-      : Use{' '}
+      ：{getHelpText('addContextDesc').replace('@src/myFile.ts', '')}{' '}
       <Text bold color={Colors.AccentPurple}>
         @
       </Text>{' '}
-      to specify files for context (e.g.,{' '}
+      指定上下文文件（例如：{' '}
       <Text bold color={Colors.AccentPurple}>
         @src/myFile.ts
       </Text>
-      ) to target specific files or folders.
+      ）来目标特定文件或文件夹。
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
-        Shell mode
+        {getHelpText('shellMode')}
       </Text>
-      : Execute shell commands via{' '}
+      ：{getHelpText('shellModeDesc').replace('! (e.g., !npm run start', '').replace('启动服务器', '')}{' '}
       <Text bold color={Colors.AccentPurple}>
         !
       </Text>{' '}
@@ -51,18 +52,18 @@ export const Help: React.FC<Help> = ({ commands }) => (
       <Text bold color={Colors.AccentPurple}>
         !npm run start
       </Text>
-      ) or use natural language (e.g.{' '}
+      ）执行Shell命令，或使用自然语言（例如：{' '}
       <Text bold color={Colors.AccentPurple}>
-        start server
+        启动服务器
       </Text>
-      ).
+      ）。
     </Text>
 
     <Box height={1} />
 
     {/* Commands */}
     <Text bold color={Colors.Foreground}>
-      Commands:
+      {getHelpText('commands')}
     </Text>
     {commands
       .filter((command) => command.description)
@@ -92,83 +93,80 @@ export const Help: React.FC<Help> = ({ commands }) => (
         {' '}
         !{' '}
       </Text>
-      - shell command
+      - {getHelpText('shellCommand')}
     </Text>
 
     <Box height={1} />
 
     {/* Shortcuts */}
     <Text bold color={Colors.Foreground}>
-      Keyboard Shortcuts:
+      {getHelpText('keyboardShortcuts')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Alt+Left/Right
       </Text>{' '}
-      - Jump through words in the input
+      - {getHelpText('shortcuts.altLeftRight')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Ctrl+C
       </Text>{' '}
-      - Quit application
+      - {getHelpText('shortcuts.ctrlC')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         {process.platform === 'win32' ? 'Ctrl+Enter' : 'Ctrl+J'}
       </Text>{' '}
       {process.platform === 'linux'
-        ? '- New line (Alt+Enter works for certain linux distros)'
-        : '- New line'}
+        ? `- ${getHelpText('shortcuts.ctrlJEnter')}（Alt+Enter适用于某些Linux发行版）`
+        : `- ${getHelpText('shortcuts.ctrlJEnter')}`}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Ctrl+L
       </Text>{' '}
-      - Clear the screen
+      - {getHelpText('shortcuts.ctrlL')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         {process.platform === 'darwin' ? 'Ctrl+X / Meta+Enter' : 'Ctrl+X'}
       </Text>{' '}
-      - Open input in external editor
+      - {getHelpText('shortcuts.ctrlX')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Ctrl+Y
       </Text>{' '}
-      - Toggle YOLO mode
+      - {getHelpText('shortcuts.ctrlY')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Enter
       </Text>{' '}
-      - Send message
+      - {getHelpText('shortcuts.enter')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Esc
       </Text>{' '}
-      - Cancel operation / Clear input (double press)
+      - {getHelpText('shortcuts.esc')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Shift+Tab
       </Text>{' '}
-      - Toggle auto-accepting edits
+      - {getHelpText('shortcuts.shiftTab')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Up/Down
       </Text>{' '}
-      - Cycle through your prompt history
+      - {getHelpText('shortcuts.upDown')}
     </Text>
     <Box height={1} />
     <Text color={Colors.Foreground}>
-      For a full list of shortcuts, see{' '}
-      <Text bold color={Colors.AccentPurple}>
-        docs/keyboard-shortcuts.md
-      </Text>
+      {getHelpText('viewFullShortcuts')}
     </Text>
   </Box>
 );

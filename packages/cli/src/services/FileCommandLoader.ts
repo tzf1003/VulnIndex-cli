@@ -9,7 +9,7 @@ import path from 'path';
 import toml from '@iarna/toml';
 import { glob } from 'glob';
 import { z } from 'zod';
-import { Config, Storage } from '@google/gemini-cli-core';
+import { Config, Storage } from '@vulnindex/vulnindex-cli-core';
 import { ICommandLoader } from './types.js';
 import {
   CommandContext,

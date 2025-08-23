@@ -8,6 +8,7 @@ import React from 'react';
 import { Box, Text } from 'ink';
 import { Colors } from '../colors.js';
 import { GIT_COMMIT_INFO } from '../../generated/git-commit.js';
+import { getAboutText } from '../../i18n/index.js';
 
 interface AboutBoxProps {
   cliVersion: string;
@@ -38,13 +39,13 @@ export const AboutBox: React.FC<AboutBoxProps> = ({
   >
     <Box marginBottom={1}>
       <Text bold color={Colors.AccentPurple}>
-        About Gemini CLI
+        {getAboutText('title')}
       </Text>
     </Box>
     <Box flexDirection="row">
       <Box width="35%">
         <Text bold color={Colors.LightBlue}>
-          CLI Version
+          {getAboutText('cliVersion')}
         </Text>
       </Box>
       <Box>
@@ -55,7 +56,7 @@ export const AboutBox: React.FC<AboutBoxProps> = ({
       <Box flexDirection="row">
         <Box width="35%">
           <Text bold color={Colors.LightBlue}>
-            Git Commit
+            {getAboutText('gitCommit')}
           </Text>
         </Box>
         <Box>
@@ -66,7 +67,7 @@ export const AboutBox: React.FC<AboutBoxProps> = ({
     <Box flexDirection="row">
       <Box width="35%">
         <Text bold color={Colors.LightBlue}>
-          Model
+          {getAboutText('model')}
         </Text>
       </Box>
       <Box>
@@ -76,7 +77,7 @@ export const AboutBox: React.FC<AboutBoxProps> = ({
     <Box flexDirection="row">
       <Box width="35%">
         <Text bold color={Colors.LightBlue}>
-          Sandbox
+          {getAboutText('sandbox')}
         </Text>
       </Box>
       <Box>
@@ -86,7 +87,7 @@ export const AboutBox: React.FC<AboutBoxProps> = ({
     <Box flexDirection="row">
       <Box width="35%">
         <Text bold color={Colors.LightBlue}>
-          OS
+          {getAboutText('operatingSystem')}
         </Text>
       </Box>
       <Box>
@@ -96,7 +97,7 @@ export const AboutBox: React.FC<AboutBoxProps> = ({
     <Box flexDirection="row">
       <Box width="35%">
         <Text bold color={Colors.LightBlue}>
-          Auth Method
+          {getAboutText('authMethod')}
         </Text>
       </Box>
       <Box>
@@ -109,7 +110,7 @@ export const AboutBox: React.FC<AboutBoxProps> = ({
       <Box flexDirection="row">
         <Box width="35%">
           <Text bold color={Colors.LightBlue}>
-            GCP Project
+            {getAboutText('gcpProject')}
           </Text>
         </Box>
         <Box>
@@ -121,7 +122,7 @@ export const AboutBox: React.FC<AboutBoxProps> = ({
       <Box flexDirection="row">
         <Box width="35%">
           <Text bold color={Colors.LightBlue}>
-            IDE Client
+            {getAboutText('ideClient')}
           </Text>
         </Box>
         <Box>

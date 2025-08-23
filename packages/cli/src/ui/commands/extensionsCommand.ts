@@ -13,7 +13,7 @@ import { MessageType } from '../types.js';
 
 export const extensionsCommand: SlashCommand = {
   name: 'extensions',
-  description: 'list active extensions',
+  description: '列出活跃的扩展',
   kind: CommandKind.BUILT_IN,
   action: async (context: CommandContext): Promise<void> => {
     const activeExtensions = context.services.config
@@ -23,7 +23,7 @@ export const extensionsCommand: SlashCommand = {
       context.ui.addItem(
         {
           type: MessageType.INFO,
-          text: 'No active extensions.',
+          text: '没有活跃的扩展。',
         },
         Date.now(),
       );
@@ -33,7 +33,7 @@ export const extensionsCommand: SlashCommand = {
     const extensionLines = activeExtensions.map(
       (ext) => `  - \u001b[36m${ext.name} (v${ext.version})\u001b[0m`,
     );
-    const message = `Active extensions:\n\n${extensionLines.join('\n')}\n`;
+    const message = `活跃的扩展：\n\n${extensionLines.join('\n')}\n`;
 
     context.ui.addItem(
       {

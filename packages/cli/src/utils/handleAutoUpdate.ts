@@ -59,18 +59,18 @@ export function handleAutoUpdate(
     if (code === 0) {
       updateEventEmitter.emit('update-success', {
         message:
-          'Update successful! The new version will be used on your next run.',
+          '更新成功！新版本将在下次运行时使用。',
       });
     } else {
       updateEventEmitter.emit('update-failed', {
-        message: `Automatic update failed. Please try updating manually. (command: ${updateCommand}, stderr: ${errorOutput.trim()})`,
+        message: `自动更新失败。请尝试手动更新。 (命令：${updateCommand}, stderr: ${errorOutput.trim()})`,
       });
     }
   });
 
   updateProcess.on('error', (err) => {
     updateEventEmitter.emit('update-failed', {
-      message: `Automatic update failed. Please try updating manually. (error: ${err.message})`,
+      message: `自动更新失败。请尝试手动更新。 (错误：${err.message})`,
     });
   });
   return updateProcess;
@@ -103,7 +103,7 @@ export function setUpdateHandler(
     addItem(
       {
         type: MessageType.ERROR,
-        text: `Automatic update failed. Please try updating manually`,
+        text: `自动更新失败。请尝试手动更新`,
       },
       Date.now(),
     );
@@ -115,7 +115,7 @@ export function setUpdateHandler(
     addItem(
       {
         type: MessageType.INFO,
-        text: `Update successful! The new version will be used on your next run.`,
+        text: `更新成功！新版本将在下次运行时使用。`,
       },
       Date.now(),
     );

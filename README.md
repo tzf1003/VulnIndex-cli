@@ -1,91 +1,91 @@
-# Gemini CLI
+# 漏洞索隐 (VulnIndex)
 
-[![Gemini CLI CI](https://github.com/google-gemini/gemini-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/google-gemini/gemini-cli/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/npm/v/@google/gemini-cli)](https://www.npmjs.com/package/@google/gemini-cli)
-[![License](https://img.shields.io/github/license/google-gemini/gemini-cli)](https://github.com/google-gemini/gemini-cli/blob/main/LICENSE)
+[![VulnIndex CI](https://github.com/vulnindex/vulnindex-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/vulnindex/vulnindex-cli/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/npm/v/@vulnindex/vulnindex-cli)](https://www.npmjs.com/package/@vulnindex/vulnindex-cli)
+[![License](https://img.shields.io/github/license/vulnindex/vulnindex-cli)](https://github.com/vulnindex/vulnindex-cli/blob/main/LICENSE)
 
-![Gemini CLI Screenshot](./docs/assets/gemini-screenshot.png)
+![VulnIndex Screenshot](./docs/assets/vulnindex-screenshot.png)
 
-Gemini CLI is an open-source AI agent that brings the power of Gemini directly into your terminal. It provides lightweight access to Gemini, giving you the most direct path from your prompt to our model.
+漏洞索隐 (VulnIndex) 是一个开源的AI驱动自动化安全测试工具，基于强大的AI技术，为安全专家提供直接在命令行中进行漏洞发现和安全测试的能力。
 
-## 🚀 Why Gemini CLI?
+## 🚀 为什么选择漏洞索隐？
 
-- **🎯 Free tier**: 60 requests/min and 1,000 requests/day with personal Google account
-- **🧠 Powerful Gemini 2.5 Pro**: Access to 1M token context window
-- **🔧 Built-in tools**: Google Search grounding, file operations, shell commands, web fetching
-- **🔌 Extensible**: MCP (Model Context Protocol) support for custom integrations
-- **💻 Terminal-first**: Designed for developers who live in the command line
-- **🛡️ Open source**: Apache 2.0 licensed
+- **🔍 智能漏洞发现**: AI驱动的自动化安全测试和漏洞识别
+- **🛡️ 安全专业**: 专门针对安全测试场景设计
+- **🔧 内置工具**: 代码分析、文件操作、命令执行、网络检测
+- **🔌 可扩展**: 支持MCP协议，可自定义安全工具集成
+- **💻 命令行优先**: 为安全专家量身打造的命令行工具
+- **🛡️ 开源免费**: Apache 2.0 协议开源发布
 
-## 📦 Installation
+## 📦 安装指南
 
-### Quick Install
+### 快速安装
 
-#### Run instantly with npx
-
-```bash
-# Using npx (no installation required)
-npx https://github.com/google-gemini/gemini-cli
-```
-
-#### Install globally with npm
+#### 使用 npx 即时运行
 
 ```bash
-npm install -g @google/gemini-cli
+# 使用 npx（无需安装）
+npx https://github.com/vulnindex/vulnindex-cli
 ```
 
-#### Install globally with Homebrew (macOS/Linux)
+#### 使用 npm 全局安装
 
 ```bash
-brew install gemini-cli
+npm install -g @vulnindex/vulnindex-cli
 ```
 
-#### System Requirements
+#### 使用 Homebrew 全局安装 (macOS/Linux)
 
-- Node.js version 20 or higher
-- macOS, Linux, or Windows
+```bash
+brew install vulnindex-cli
+```
 
-## Release Cadence and Tags
+#### 系统要求
+
+- Node.js 20 或更高版本
+- macOS, Linux, 或 Windows
+
+## 发布节奏和标签
 
 See [Releases](./docs/releases.md) for more details.
 
-### Preview
+### 预览版
 
-New preview releases will be published each week at UTC 2359 on Tuesdays. These releases will not have been fully vetted and may contain regressions or other outstanding issues. Please help us test and install with `preview` tag.
-
-```bash
-npm install -g @google/gemini-cli@preview
-```
-
-### Stable
-
-- New stable releases will be published each week at UTC 2000 on Tuesdays, this will be the full promotion of last week's `preview` release + any bug fixes and validations. Use `latest` tag.
+每周二 UTC 23:59 发布新的预览版本。这些版本尚未完全验证，可能包含回归或其他问题。请帮助测试并使用 `preview` 标签安装。
 
 ```bash
-npm install -g @google/gemini-cli@latest
+npm install -g @vulnindex/vulnindex-cli@preview
 ```
 
-### Nightly
+### 稳定版
 
-- New releases will be published each week at UTC 0000 each day, This will be all changes from the main branch as represented at time of release. It should be assumed there are pending validations and issues. Use `nightly` tag.
+- 每周二 UTC 20:00 发布新的稳定版本，这将是上周 `preview` 版本的完整推广 + 任何错误修复和验证。使用 `latest` 标签。
 
 ```bash
-npm install -g @google/gemini-cli@nightly
+npm install -g @vulnindex/vulnindex-cli@latest
 ```
 
-## 📋 Key Features
+### 夜间版
 
-### Code Understanding & Generation
+- 每日 UTC 00:00 发布新版本，将包含主分支的所有更改。应假设存在待完成的验证和问题。使用 `nightly` 标签。
 
-- Query and edit large codebases
-- Generate new apps from PDFs, images, or sketches using multimodal capabilities
-- Debug issues and troubleshoot with natural language
+```bash
+npm install -g @vulnindex/vulnindex-cli@nightly
+```
 
-### Automation & Integration
+## 📋 核心特性
 
-- Automate operational tasks like querying pull requests or handling complex rebases
-- Use MCP servers to connect new capabilities, including [media generation with Imagen, Veo or Lyria](https://github.com/GoogleCloudPlatform/vertex-ai-creative-studio/tree/main/experiments/mcp-genmedia)
-- Run non-interactively in scripts for workflow automation
+### 代码理解和安全分析
+
+- 查询和分析大型代码库的安全漏洞
+- 从文档、图像或示意图生成安全测试用例
+- 使用自然语言调试安全问题和漏洞
+
+### 自动化和集成
+
+- 自动化安全测试任务，如查询拉取请求或处理复杂的代码合并
+- 使用 MCP 服务器连接新能力，包括安全工具和漏洞扫描器
+- 在脚本中非交互式运行，实现工作流自动化
 
 ### Advanced Capabilities
 
@@ -102,11 +102,11 @@ Integrate Gemini CLI directly into your GitHub workflows with [**Gemini CLI GitH
 - **On-demand Assistance**: Mention `@gemini-cli` in issues and pull requests for help with debugging, explanations, or task delegation
 - **Custom Workflows**: Build automated, scheduled and on-demand workflows tailored to your team's needs
 
-## 🔐 Authentication Options
+## 🔐 认证选项
 
-Choose the authentication method that best fits your needs:
+选择最适合您需求的认证方式：
 
-### Option 1: OAuth login (Using your Google Account)
+### 选项 1：OAuth 登录（使用您的 Google 账户）
 
 **✨ Best for:** Individual developers as well as anyone who has a Gemini Code Assist License. (see [quota limits and terms of service](https://cloud.google.com/gemini/docs/quotas) for details)
 
@@ -117,18 +117,18 @@ Choose the authentication method that best fits your needs:
 - **No API key management** - just sign in with your Google account
 - **Automatic updates** to latest models
 
-#### Start Gemini CLI, then choose OAuth and follow the browser authentication flow when prompted
+#### 启动 VulnIndex，然后选择 OAuth 并按提示进行浏览器认证流程
 
 ```bash
-gemini
+vulnindex
 ```
 
 #### If you are using a paid Code Assist License from your organization, remember to set the Google Cloud Project
 
 ```bash
-# Set your Google Cloud Project
+# 设置您的 Google Cloud 项目
 export GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_NAME"
-gemini
+vulnindex
 ```
 
 ### Option 2: Gemini API Key
@@ -142,9 +142,9 @@ gemini
 - **Usage-based billing**: Upgrade for higher limits when needed
 
 ```bash
-# Get your key from https://aistudio.google.com/apikey
+# 从 https://aistudio.google.com/apikey 获取您的密钥
 export GEMINI_API_KEY="YOUR_API_KEY"
-gemini
+vulnindex
 ```
 
 ### Option 3: Vertex AI

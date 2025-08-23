@@ -1,13 +1,13 @@
 {
-  "name": "gemini-cli-vscode-ide-companion",
-  "displayName": "Gemini CLI Companion",
-  "description": "Enable Gemini CLI with direct access to your IDE workspace.",
+  "name": "vulnindex-cli-vscode-ide-companion",
+  "displayName": "漏洞索隐 CLI 伴伴",
+  "description": "在IDE中直接使用漏洞索隐 CLI，实现AI自动化安全测试。",
   "version": "0.1.21",
-  "publisher": "google",
+  "publisher": "vulnindex",
   "icon": "assets/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/google-gemini/gemini-cli.git",
+    "url": "https://github.com/vulnindex/vulnindex-cli.git",
     "directory": "packages/vscode-ide-companion"
   },
   "engines": {
@@ -19,11 +19,13 @@
     "AI"
   ],
   "keywords": [
-    "gemini-cli",
-    "gemini cli",
-    "gemini",
-    "gemini code",
+    "vulnindex-cli",
+    "vulnindex cli",
+    "vulnindex",
+    "漏洞索隐",
     "cli",
+    "安全测试",
+    "ai安全",
     "ide integration",
     "ide companion"
   ],

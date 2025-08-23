@@ -38,7 +38,7 @@ import {
   logIdeConnection,
   IdeConnectionEvent,
   IdeConnectionType,
-} from '@google/gemini-cli-core';
+} from '@vulnindex/vulnindex-cli-core';
 import { validateAuthMethod } from './config/auth.js';
 import { setMaxSizedBoxDebugging } from './ui/components/shared/MaxSizedBox.js';
 import { validateNonInteractiveAuth } from './validateNonInterActiveAuth.js';
@@ -60,7 +60,7 @@ export function validateDnsResolutionOrder(
   }
   // We don't want to throw here, just warn and use the default.
   console.warn(
-    `Invalid value for dnsResolutionOrder in settings: "${order}". Using default "${defaultValue}".`,
+    `设置中 dnsResolutionOrder 的值无效："${order}"。使用默认值 "${defaultValue}"。`,
   );
   return defaultValue;
 }
@@ -80,7 +80,7 @@ function getNodeMemoryArgs(config: Config): string[] {
     );
   }
 
-  if (process.env['GEMINI_CLI_NO_RELAUNCH']) {
+  if (process.env['VULNINDEX_CLI_NO_RELAUNCH']) {
     return [];
   }
 
@@ -98,7 +98,7 @@ function getNodeMemoryArgs(config: Config): string[] {
 
 async function relaunchWithAdditionalArgs(additionalArgs: string[]) {
   const nodeArgs = [...additionalArgs, ...process.argv.slice(1)];
-  const newEnv = { ...process.env, GEMINI_CLI_NO_RELAUNCH: 'true' };
+  const newEnv = { ...process.env, VULNINDEX_CLI_NO_RELAUNCH: 'true' };
 
   const child = spawn(process.execPath, nodeArgs, {
     stdio: 'inherit',
@@ -114,8 +114,8 @@ export function setupUnhandledRejectionHandler() {
   let unhandledRejectionOccurred = false;
   process.on('unhandledRejection', (reason, _promise) => {
     const errorMessage = `=========================================
-This is an unexpected error. Please file a bug report using the /bug tool.
-CRITICAL: Unhandled Promise Rejection!
+这是一个意外错误。请使用 /bug 工具提交错误报告。
+严重错误：未处理的 Promise 拒绝！
 =========================================
 Reason: ${reason}${
       reason instanceof Error && reason.stack
@@ -145,7 +145,7 @@ export async function main() {
         errorMessage = `\x1b[31m${errorMessage}\x1b[0m`;
       }
       console.error(errorMessage);
-      console.error(`Please fix ${error.path} and try again.`);
+      console.error(`请修复 ${error.path} 并重试。`);
     }
     process.exit(1);
   }
@@ -172,13 +172,13 @@ export async function main() {
 
   if (argv.promptInteractive && !process.stdin.isTTY) {
     console.error(
-      'Error: The --prompt-interactive flag is not supported when piping input from stdin.',
+      '错误：从 stdin 管道输入时不支持 --prompt-interactive 标志。',
     );
     process.exit(1);
   }
 
   if (config.getListExtensions()) {
-    console.log('Installed extensions:');
+    console.log('已安装的扩展：');
     for (const extension of extensions) {
       console.log(`- ${extension.config.name}`);
     }
@@ -212,7 +212,7 @@ export async function main() {
     if (!themeManager.setActiveTheme(settings.merged.theme)) {
       // If the theme is not found during initial load, log a warning and continue.
       // The useThemeCommand hook in App.tsx will handle opening the dialog.
-      console.warn(`Warning: Theme "${settings.merged.theme}" not found.`);
+      console.warn(`警告：未找到主题 "${settings.merged.theme}"。`);
     }
   }
 
@@ -235,7 +235,7 @@ export async function main() {
           }
           await config.refreshAuth(settings.merged.selectedAuthType);
         } catch (err) {
-          console.error('Error authenticating:', err);
+          console.error('认证错误：', err);
           process.exit(1);
         }
       }
@@ -326,7 +326,7 @@ export async function main() {
       .catch((err) => {
         // Silently ignore update check errors.
         if (config.getDebugMode()) {
-          console.error('Update check failed:', err);
+          console.error('更新检查失败：', err);
         }
       });
 
@@ -342,7 +342,7 @@ export async function main() {
     }
   }
   if (!input) {
-    console.error('No input provided via stdin.');
+    console.error('未通过 stdin 提供输入。');
     process.exit(1);
   }
 
@@ -369,7 +369,7 @@ export async function main() {
 function setWindowTitle(title: string, settings: LoadedSettings) {
   if (!settings.merged.hideWindowTitle) {
     const windowTitle = (
-      process.env['CLI_TITLE'] || `Gemini - ${title}`
+      process.env['CLI_TITLE'] || `漏洞索隐 - ${title}`
     ).replace(
       // eslint-disable-next-line no-control-regex
       /[\x00-\x1F\x7F]/g,

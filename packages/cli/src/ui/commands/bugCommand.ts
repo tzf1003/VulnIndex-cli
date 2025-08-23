@@ -15,11 +15,11 @@ import { MessageType } from '../types.js';
 import { GIT_COMMIT_INFO } from '../../generated/git-commit.js';
 import { formatMemoryUsage } from '../utils/formatters.js';
 import { getCliVersion } from '../../utils/version.js';
-import { sessionId } from '@google/gemini-cli-core';
+import { sessionId } from '@vulnindex/vulnindex-cli-core';
 
 export const bugCommand: SlashCommand = {
   name: 'bug',
-  description: 'submit a bug report',
+  description: '提交漏洞报告',
   kind: CommandKind.BUILT_IN,
   action: async (context: CommandContext, args?: string): Promise<void> => {
     const bugDescription = (args || '').trim();
@@ -70,7 +70,7 @@ export const bugCommand: SlashCommand = {
     context.ui.addItem(
       {
         type: MessageType.INFO,
-        text: `To submit your bug report, please open the following URL in your browser:\n${bugReportUrl}`,
+        text: `要提交漏洞报告，请在浏览器中打开以下URL：\n${bugReportUrl}`,
       },
       Date.now(),
     );
@@ -83,7 +83,7 @@ export const bugCommand: SlashCommand = {
       context.ui.addItem(
         {
           type: MessageType.ERROR,
-          text: `Could not open URL in browser: ${errorMessage}`,
+          text: `无法在浏览器中打开URL：${errorMessage}`,
         },
         Date.now(),
       );

@@ -16,7 +16,7 @@ import {
   isBinary,
   ShellExecutionResult,
   ShellExecutionService,
-} from '@google/gemini-cli-core';
+} from '@vulnindex/vulnindex-cli-core';
 import { type PartListUnion } from '@google/genai';
 import { UseHistoryManagerReturn } from './useHistoryManager.js';
 import { SHELL_COMMAND_NAME } from '../constants.js';
@@ -260,7 +260,7 @@ export const useShellCommandProcessor = (
               addItemToHistory(
                 {
                   type: 'error',
-                  text: `An unexpected error occurred: ${errorMessage}`,
+                  text: `发生意外错误：${errorMessage}`,
                 },
                 userMessageTimestamp,
               );

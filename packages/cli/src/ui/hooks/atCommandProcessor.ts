@@ -13,13 +13,14 @@ import {
   getErrorMessage,
   isNodeError,
   unescapePath,
-} from '@google/gemini-cli-core';
+} from '@vulnindex/vulnindex-cli-core';
 import {
   HistoryItem,
   IndividualToolCallDisplay,
   ToolCallStatus,
 } from '../types.js';
 import { UseHistoryManagerReturn } from './useHistoryManager.js';
+import { getErrorMessage as getI18nErrorMessage } from '../../i18n/index.js';
 
 interface HandleAtCommandParams {
   query: string;
@@ -160,7 +161,7 @@ export async function handleAtCommand({
 
   if (!readManyFilesTool) {
     addItem(
-      { type: 'error', text: 'Error: read_many_files tool not found.' },
+      { type: 'error', text: getI18nErrorMessage('toolNotFound', { tool: 'read_many_files' }) },
       userMessageTimestamp,
     );
     return { processedQuery: null, shouldProceed: false };
@@ -183,7 +184,7 @@ export async function handleAtCommand({
       addItem(
         {
           type: 'error',
-          text: `Error: Invalid @ command '${originalAtPath}'. No path specified.`,
+          text: getI18nErrorMessage('invalidAtCommand', { command: originalAtPath }),
         },
         userMessageTimestamp,
       );

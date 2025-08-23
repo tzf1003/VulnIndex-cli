@@ -13,7 +13,7 @@ import { MessageType } from '../types.js';
 
 export const toolsCommand: SlashCommand = {
   name: 'tools',
-  description: 'list available Gemini CLI tools',
+  description: '列出可用的漏洞索隐CLI工具',
   kind: CommandKind.BUILT_IN,
   action: async (context: CommandContext, args?: string): Promise<void> => {
     const subCommand = args?.trim();
@@ -29,7 +29,7 @@ export const toolsCommand: SlashCommand = {
       context.ui.addItem(
         {
           type: MessageType.ERROR,
-          text: 'Could not retrieve tool registry.',
+          text: '无法获取工具注册表。',
         },
         Date.now(),
       );
@@ -40,7 +40,7 @@ export const toolsCommand: SlashCommand = {
     // Filter out MCP tools by checking for the absence of a serverName property
     const geminiTools = tools.filter((tool) => !('serverName' in tool));
 
-    let message = 'Available Gemini CLI tools:\n\n';
+    let message = '可用的漏洞索隐CLI工具：\n\n';
 
     if (geminiTools.length > 0) {
       geminiTools.forEach((tool) => {
@@ -60,7 +60,7 @@ export const toolsCommand: SlashCommand = {
         }
       });
     } else {
-      message += '  No tools available\n';
+      message += '  没有可用的工具\n';
     }
     message += '\n';
 

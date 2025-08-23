@@ -8,14 +8,14 @@ import { CommandKind, SlashCommand } from './types.js';
 
 export const vimCommand: SlashCommand = {
   name: 'vim',
-  description: 'toggle vim mode on/off',
+  description: '切换vim模式开关',
   kind: CommandKind.BUILT_IN,
   action: async (context, _args) => {
     const newVimState = await context.ui.toggleVimEnabled();
 
     const message = newVimState
-      ? 'Entered Vim mode. Run /vim again to exit.'
-      : 'Exited Vim mode.';
+      ? '进入Vim模式。再次运行/vim即可退出。'
+      : '退出Vim模式。';
     return {
       type: 'message',
       messageType: 'info',

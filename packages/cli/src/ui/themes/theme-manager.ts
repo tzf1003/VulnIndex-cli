@@ -15,6 +15,7 @@ import { DefaultLight } from './default-light.js';
 import { DefaultDark } from './default.js';
 import { ShadesOfPurple } from './shades-of-purple.js';
 import { XCode } from './xcode.js';
+import { HackerMatrix } from './hacker-matrix.js';
 import {
   Theme,
   ThemeType,
@@ -34,7 +35,7 @@ export interface ThemeDisplay {
   isCustom?: boolean;
 }
 
-export const DEFAULT_THEME: Theme = DefaultDark;
+export const DEFAULT_THEME: Theme = HackerMatrix;
 
 class ThemeManager {
   private readonly availableThemes: Theme[];
@@ -52,6 +53,7 @@ class ThemeManager {
       GitHubDark,
       GitHubLight,
       GoogleCode,
+      HackerMatrix,
       ShadesOfPurple,
       XCode,
       ANSI,

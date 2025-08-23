@@ -53,7 +53,7 @@ export const InputPrompt: React.FC<InputPromptProps> = ({
   config,
   slashCommands,
   commandContext,
-  placeholder = '  Type your message or @path/to/file',
+  placeholder = '  输入指令或 @文件路径 进行安全分析...',
   focus = true,
   inputWidth,
   suggestionsWidth,

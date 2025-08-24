@@ -24,6 +24,9 @@ import { WebFetchTool } from '../tools/web-fetch.js';
 import { ReadManyFilesTool } from '../tools/read-many-files.js';
 import { MemoryTool, setGeminiMdFilename } from '../tools/memoryTool.js';
 import { WebSearchTool } from '../tools/web-search.js';
+import { CustomTool } from '../tools/custom-tool.js';
+import { CustomToolManager } from './custom-tool-manager.js';
+import { GlobalToolsManager } from './global-tools-manager.js';
 import { GeminiClient } from '../core/client.js';
 import { FileDiscoveryService } from '../services/fileDiscoveryService.js';
 import { GitService } from '../services/gitService.js';
@@ -746,6 +749,84 @@ export class Config {
     return this.gitService;
   }
 
+  /**
+   * 注册自定义工具到工具注册表
+   */
+  private async registerCustomTools(registry: ToolRegistry): Promise<void> {
+    try {
+      // 优先使用全局工具管理器
+      const globalToolsManager = new GlobalToolsManager(this);
+      await globalToolsManager.initialize();
+      
+      const globalTools = globalToolsManager.getAllLocalTools();
+      
+      // 如果全局工具管理器中没有工具，回退到项目工具管理器
+      if (globalTools.length === 0) {
+        console.debug('全局工具管理器中没有工具，尝试使用项目工具管理器');
+        const customToolManager = new CustomToolManager(this);
+        await customToolManager.initialize();
+        
+        const customTools = customToolManager.getAllTools();
+        
+        for (const toolConfig of customTools) {
+          try {
+            // 检查工具是否应该被排除
+            const excludeTools = this.getExcludeTools();
+            if (excludeTools?.includes(toolConfig.id) || excludeTools?.includes(toolConfig.name)) {
+              continue;
+            }
+
+            // 创建并注册自定义工具
+            const customTool = new CustomTool(this, customToolManager, toolConfig);
+            registry.registerTool(customTool);
+            
+            console.debug(`已注册项目工具: ${toolConfig.name} (${toolConfig.id})`);
+          } catch (error) {
+            console.warn(`注册项目工具失败: ${toolConfig.id}`, error);
+          }
+        }
+      } else {
+        // 注册全局工具
+        for (const toolConfig of globalTools) {
+          try {
+            // 检查工具是否应该被排除
+            const excludeTools = this.getExcludeTools();
+            if (excludeTools?.includes(toolConfig.id) || excludeTools?.includes(toolConfig.name)) {
+              continue;
+            }
+
+            // 创建简单的包装管理器
+            const wrapperManager = {
+              getToolConfig: (id: string) => id === toolConfig.id ? toolConfig : undefined,
+              validateParameters: (id: string, params: Record<string, any>) => ({ valid: true, errors: [] }),
+              buildToolCommand: (id: string, template: string, params: Record<string, any>) => {
+                const tpl = toolConfig.templates.find(t => t.name === template);
+                if (!tpl) throw new Error(`模板不存在: ${template}`);
+                
+                let command = tpl.command;
+                for (const [key, value] of Object.entries(params)) {
+                  command = command.replace(new RegExp(`{${key}}`, 'g'), String(value));
+                }
+                return command;
+              },
+              isToolInstalled: (id: string) => globalToolsManager.isToolInstalled(id),
+            };
+
+            // 创建并注册全局工具
+            const customTool = new CustomTool(this, wrapperManager as any, toolConfig);
+            registry.registerTool(customTool);
+            
+            console.debug(`已注册全局工具: ${toolConfig.name} (${toolConfig.id})`);
+          } catch (error) {
+            console.warn(`注册全局工具失败: ${toolConfig.id}`, error);
+          }
+        }
+      }
+    } catch (error) {
+      console.warn('初始化工具管理器失败:', error);
+    }
+  }
+
   async createToolRegistry(): Promise<ToolRegistry> {
     const registry = new ToolRegistry(this);
 
@@ -793,6 +874,9 @@ export class Config {
     registerCoreTool(ShellTool, this);
     registerCoreTool(MemoryTool);
     registerCoreTool(WebSearchTool, this);
+
+    // 注册自定义工具
+    await this.registerCustomTools(registry);
 
     await registry.discoverAllTools();
     return registry;

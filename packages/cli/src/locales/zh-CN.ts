@@ -72,7 +72,7 @@ export const zhCN = {
     stats: '检查会话统计信息',
     terminal: '终端设置命令',
     theme: '更改主题',
-    tools: '列出可用的漏洞索隐CLI工具',
+    tools: '管理和使用漏洞索隐安全测试工具',
     vim: '切换vim模式开关',
   },
 

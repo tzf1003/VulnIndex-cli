@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "description": "漏洞索隐自定义工具注册表",
+  "categories": [
+    {
+      "id": "network-security",
+      "name": "网络安全工具",
+      "description": "网络扫描、端口扫描、漏洞检测工具",
+      "enabled": true
+    },
+    {
+      "id": "web-application",
+      "name": "Web应用工具", 
+      "description": "Web应用安全测试、漏洞扫描工具",
+      "enabled": true
+    },
+    {
+      "id": "cloud-security",
+      "name": "云安全工具",
+      "description": "云环境安全评估、配置检查工具",
+      "enabled": true
+    },
+    {
+      "id": "binary-analysis",
+      "name": "二进制分析工具",
+      "description": "逆向工程、恶意软件分析工具",
+      "enabled": true
+    },
+    {
+      "id": "api-testing",
+      "name": "API测试工具",
+      "description": "API安全测试、接口扫描工具",
+      "enabled": true
+    },
+    {
+      "id": "ctf-tools",
+      "name": "CTF专用工具",
+      "description": "CTF竞赛专用安全工具",
+      "enabled": true
+    },
+    {
+      "id": "information-gathering",
+      "name": "信息收集工具",
+      "description": "OSINT、信息搜集、侦察工具",
+      "enabled": true
+    },
+    {
+      "id": "other-tools",
+      "name": "其他工具",
+      "description": "其他安全测试相关工具",
+      "enabled": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "nmap",
+      "category": "network-security",
+      "enabled": true,
+      "configPath": "tools/nmap.json"
+    },
+    {
+      "id": "nikto",
+      "category": "web-application",
+      "enabled": true,
+      "configPath": "tools/nikto.json"
+    },
+    {
+      "id": "postman",
+      "category": "api-testing", 
+      "enabled": true,
+      "configPath": "tools/postman.json"
+    }
+  ]
+}

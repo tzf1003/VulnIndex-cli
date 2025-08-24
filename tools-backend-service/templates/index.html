@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漏洞索隐工具中心</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🔍 漏洞索隐工具中心</h1>
+            <p class="subtitle">VulnIndex Tools Repository - AI驱动的安全测试工具库</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 搜索栏 -->
+        <section class="search-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="搜索工具名称、描述或分类..." />
+                <button id="searchButton">🔍 搜索</button>
+            </div>
+        </section>
+
+        <!-- 分类导航 -->
+        <section class="categories-section">
+            <h2>工具分类</h2>
+            <div id="categoriesContainer" class="categories-grid">
+                <!-- 动态加载分类 -->
+            </div>
+        </section>
+
+        <!-- 工具列表 -->
+        <section class="tools-section">
+            <div class="section-header">
+                <h2 id="toolsSectionTitle">所有工具</h2>
+                <span id="toolsCount" class="tools-count">加载中...</span>
+            </div>
+            <div id="toolsContainer" class="tools-grid">
+                <!-- 动态加载工具 -->
+            </div>
+        </section>
+
+        <!-- 工具详情模态框 -->
+        <div id="toolModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="toolDetails">
+                    <!-- 动态加载工具详情 -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 漏洞索隐 VulnIndex. 专业的AI驱动安全测试工具平台</p>
+            <p>
+                <a href="/admin">管理后台</a> | 
+                <a href="https://github.com/vulnindex/vulnindex-cli">GitHub</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

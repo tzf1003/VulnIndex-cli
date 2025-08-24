@@ -1,0 +1,22 @@
+{
+  "category": {
+    "id": "api-testing",
+    "name": "API测试工具",
+    "description": "API安全测试、接口扫描工具",
+    "icon": "🔌",
+    "priority": 3
+  },
+  "tools": [
+    "postman",
+    "insomnia",
+    "httpie",
+    "curl"
+  ],
+  "commonUseCases": [
+    "API接口测试",
+    "REST API安全测试",
+    "GraphQL测试",
+    "API认证测试",
+    "接口性能测试"
+  ]
+}

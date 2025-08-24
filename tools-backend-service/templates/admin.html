@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漏洞索隐工具管理后台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛠️ 漏洞索隐工具管理后台</h1>
+            <nav>
+                <button id="addToolBtn" class="btn btn-primary">添加新工具</button>
+                <a href="/" class="btn btn-secondary">返回首页</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 统计信息 -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalTools">0</h3>
+                    <p>总工具数</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalCategories">0</h3>
+                    <p>工具分类</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalDownloads">0</h3>
+                    <p>总下载量</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="todayDownloads">0</h3>
+                    <p>今日下载</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工具管理 -->
+        <section class="management-section">
+            <h2>工具管理</h2>
+            
+            <!-- 筛选器 -->
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="">所有分类</option>
+                </select>
+                <input type="text" id="searchFilter" placeholder="搜索工具...">
+            </div>
+
+            <!-- 工具表格 -->
+            <div class="table-container">
+                <table id="toolsTable">
+                    <thead>
+                        <tr>
+                            <th>工具ID</th>
+                            <th>名称</th>
+                            <th>版本</th>
+                            <th>分类</th>
+                            <th>下载量</th>
+                            <th>更新时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 动态加载工具列表 -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 添加/编辑工具模态框 -->
+        <div id="toolFormModal" class="modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h3 id="modalTitle">添加新工具</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="toolForm">
+                        <div class="form-grid">
+                            <!-- 基本信息 -->
+                            <div class="form-section">
+                                <h4>基本信息</h4>
+                                <div class="form-group">
+                                    <label for="toolId">工具ID <span class="required">*</span></label>
+                                    <input type="text" id="toolId" required>
+                                    <small>唯一标识符，建议使用小写字母和连字符</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="toolName">工具名称 <span class="required">*</span></label>
+                                    <input type="text" id="toolName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="toolVersion">版本 <span class="required">*</span></label>
+                                    <input type="text" id="toolVersion" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="toolCategory">分类 <span class="required">*</span></label>
+                                    <select id="toolCategory" required>
+                                        <!-- 动态加载分类选项 -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="toolDescription">描述 <span class="required">*</span></label>
+                                    <textarea id="toolDescription" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="toolHomepage">官方网站</label>
+                                    <input type="url" id="toolHomepage">
+                                </div>
+                            </div>
+
+                            <!-- 执行配置 -->
+                            <div class="form-section">
+                                <h4>执行配置</h4>
+                                <div class="form-group">
+                                    <label for="toolCommand">可执行命令 <span class="required">*</span></label>
+                                    <input type="text" id="toolCommand" required>
+                                    <small>例如: nmap</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="toolCheckCommand">检查命令 <span class="required">*</span></label>
+                                    <input type="text" id="toolCheckCommand" required>
+                                    <small>用于检查工具是否已安装，例如: nmap --version</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- JSON配置编辑器 -->
+                        <div class="form-section">
+                            <h4>完整配置 (JSON格式)</h4>
+                            <div class="form-group">
+                                <label for="toolConfigJson">工具配置JSON</label>
+                                <textarea id="toolConfigJson" rows="20" class="json-editor"></textarea>
+                                <small>完整的工具配置，包括参数、模板和安装方法</small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="generateJsonBtn" class="btn btn-secondary">生成JSON配置</button>
+                            <button type="button" id="validateJsonBtn" class="btn btn-secondary">验证配置</button>
+                            <button type="submit" class="btn btn-primary">保存工具</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('toolFormModal')">取消</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 工具详情查看模态框 -->
+        <div id="viewToolModal" class="modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h3>工具详情</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="viewToolContent">
+                        <!-- 动态加载工具详情 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

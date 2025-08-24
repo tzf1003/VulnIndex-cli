@@ -1,0 +1,87 @@
+{
+  "tool": {
+    "id": "nikto",
+    "name": "Nikto",
+    "version": "2.5.0",
+    "category": "web-application",
+    "description": "Web服务器扫描工具，检测Web服务器配置和已知漏洞",
+    "homepage": "https://cirt.net/Nikto2",
+    "executable": {
+      "command": "nikto",
+      "checkCommand": "nikto -Version",
+      "installMethods": {
+        "windows": {
+          "method": "download",
+          "url": "https://github.com/sullo/nikto/archive/master.zip",
+          "installer": false,
+          "postInstall": "需要安装Perl环境"
+        },
+        "linux": {
+          "method": "package",
+          "commands": [
+            "apt-get update && apt-get install -y nikto",
+            "yum install -y nikto"
+          ]
+        },
+        "macos": {
+          "method": "package", 
+          "commands": [
+            "brew install nikto"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "host",
+        "type": "string",
+        "required": true,
+        "description": "目标主机 (IP或域名)"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 80,
+        "description": "目标端口"
+      },
+      {
+        "name": "ssl",
+        "type": "boolean",
+        "default": false,
+        "description": "使用HTTPS"
+      },
+      {
+        "name": "output_format",
+        "type": "select",
+        "options": [
+          {"value": "txt", "label": "文本格式"},
+          {"value": "xml", "label": "XML格式"},
+          {"value": "html", "label": "HTML格式"},
+          {"value": "csv", "label": "CSV格式"}
+        ],
+        "default": "txt",
+        "description": "输出格式"
+      }
+    ],
+    "templates": [
+      {
+        "name": "basic_scan",
+        "description": "基础Web扫描",
+        "command": "nikto -h {host} -p {port}",
+        "example": "nikto -h example.com -p 80"
+      },
+      {
+        "name": "ssl_scan",
+        "description": "HTTPS站点扫描",
+        "command": "nikto -h {host} -p {port} -ssl",
+        "example": "nikto -h example.com -p 443 -ssl"
+      },
+      {
+        "name": "output_scan",
+        "description": "带输出格式的扫描",
+        "command": "nikto -h {host} -p {port} -o nikto_result.{output_format} -Format {output_format}",
+        "example": "nikto -h example.com -p 80 -o nikto_result.txt -Format txt"
+      }
+    ]
+  }
+}

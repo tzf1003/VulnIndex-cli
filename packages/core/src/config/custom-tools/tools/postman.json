@@ -1,0 +1,83 @@
+{
+  "tool": {
+    "id": "postman",
+    "name": "Postman CLI",
+    "version": "1.0.0",
+    "category": "api-testing",
+    "description": "API开发和测试工具，支持REST、GraphQL等API测试",
+    "homepage": "https://www.postman.com",
+    "executable": {
+      "command": "postman",
+      "checkCommand": "postman --version",
+      "installMethods": {
+        "windows": {
+          "method": "download",
+          "url": "https://dl.pstmn.io/download/latest/win64",
+          "installer": true
+        },
+        "linux": {
+          "method": "package",
+          "commands": [
+            "curl -o- \"https://dl-cli.pstmn.io/install/linux64.sh\" | sh"
+          ]
+        },
+        "macos": {
+          "method": "package",
+          "commands": [
+            "curl -o- \"https://dl-cli.pstmn.io/install/osx_64.sh\" | sh"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "collection",
+        "type": "string",
+        "required": true,
+        "description": "Postman集合文件路径或URL"
+      },
+      {
+        "name": "environment",
+        "type": "string",
+        "description": "环境变量文件路径"
+      },
+      {
+        "name": "iteration_count",
+        "type": "number",
+        "default": 1,
+        "description": "迭代次数"
+      },
+      {
+        "name": "output_format",
+        "type": "select",
+        "options": [
+          {"value": "json", "label": "JSON格式"},
+          {"value": "junit", "label": "JUnit格式"},
+          {"value": "html", "label": "HTML格式"}
+        ],
+        "default": "json",
+        "description": "输出报告格式"
+      }
+    ],
+    "templates": [
+      {
+        "name": "run_collection",
+        "description": "运行Postman集合",
+        "command": "postman collection run {collection}",
+        "example": "postman collection run my-api-tests.json"
+      },
+      {
+        "name": "run_with_env",
+        "description": "使用环境变量运行集合",
+        "command": "postman collection run {collection} -e {environment}",
+        "example": "postman collection run my-api-tests.json -e prod-env.json"
+      },
+      {
+        "name": "run_with_report",
+        "description": "生成测试报告",
+        "command": "postman collection run {collection} --reporters cli,{output_format} --reporter-{output_format}-export result.{output_format}",
+        "example": "postman collection run my-api-tests.json --reporters cli,json --reporter-json-export result.json"
+      }
+    ]
+  }
+}

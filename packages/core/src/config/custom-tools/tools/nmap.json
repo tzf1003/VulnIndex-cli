@@ -1,0 +1,100 @@
+{
+  "tool": {
+    "id": "nmap",
+    "name": "Nmap",
+    "version": "7.94",
+    "category": "network-security",
+    "description": "网络发现和安全扫描工具，用于网络探测和安全审计",
+    "homepage": "https://nmap.org",
+    "executable": {
+      "command": "nmap",
+      "checkCommand": "nmap --version",
+      "installMethods": {
+        "windows": {
+          "method": "download",
+          "url": "https://nmap.org/dist/nmap-7.94-setup.exe",
+          "installer": true
+        },
+        "linux": {
+          "method": "package",
+          "commands": [
+            "apt-get update && apt-get install -y nmap",
+            "yum install -y nmap"
+          ]
+        },
+        "macos": {
+          "method": "package",
+          "commands": [
+            "brew install nmap"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "target",
+        "type": "string",
+        "required": true,
+        "description": "目标主机或网络段 (IP/域名/CIDR)"
+      },
+      {
+        "name": "scan_type",
+        "type": "select",
+        "options": [
+          {"value": "-sT", "label": "TCP连接扫描"},
+          {"value": "-sS", "label": "TCP SYN扫描"},
+          {"value": "-sU", "label": "UDP扫描"},
+          {"value": "-sA", "label": "TCP ACK扫描"}
+        ],
+        "default": "-sT",
+        "description": "扫描类型"
+      },
+      {
+        "name": "port_range",
+        "type": "string", 
+        "default": "1-1000",
+        "description": "端口范围 (如: 80,443 或 1-1000)"
+      },
+      {
+        "name": "timing",
+        "type": "select",
+        "options": [
+          {"value": "-T0", "label": "偏执模式 (最慢)"},
+          {"value": "-T1", "label": "潜行模式"},
+          {"value": "-T2", "label": "礼貌模式"},
+          {"value": "-T3", "label": "正常模式"},
+          {"value": "-T4", "label": "激进模式"},
+          {"value": "-T5", "label": "疯狂模式 (最快)"}
+        ],
+        "default": "-T3",
+        "description": "扫描时序"
+      }
+    ],
+    "templates": [
+      {
+        "name": "basic_scan",
+        "description": "基础端口扫描",
+        "command": "nmap {scan_type} {target}",
+        "example": "nmap -sT 192.168.1.1"
+      },
+      {
+        "name": "service_scan", 
+        "description": "服务版本扫描",
+        "command": "nmap -sV {scan_type} {timing} {target}",
+        "example": "nmap -sV -sT -T3 192.168.1.1"
+      },
+      {
+        "name": "port_range_scan",
+        "description": "指定端口范围扫描", 
+        "command": "nmap -p {port_range} {scan_type} {target}",
+        "example": "nmap -p 1-1000 -sT 192.168.1.1"
+      },
+      {
+        "name": "os_detection",
+        "description": "操作系统检测",
+        "command": "nmap -O {target}",
+        "example": "nmap -O 192.168.1.1"
+      }
+    ]
+  }
+}

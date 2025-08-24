@@ -1,0 +1,24 @@
+{
+  "category": {
+    "id": "network-security",
+    "name": "网络安全工具",
+    "description": "网络扫描、端口扫描、漏洞检测相关工具",
+    "icon": "🔍",
+    "priority": 1
+  },
+  "tools": [
+    "nmap",
+    "masscan", 
+    "zmap",
+    "nessus",
+    "openvas",
+    "nuclei"
+  ],
+  "commonUseCases": [
+    "端口扫描",
+    "服务版本检测",
+    "网络拓扑发现",
+    "漏洞扫描",
+    "网络安全评估"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "category": {
+    "id": "web-application",
+    "name": "Web应用工具",
+    "description": "Web应用安全测试、漏洞扫描工具",
+    "icon": "🌐",
+    "priority": 2
+  },
+  "tools": [
+    "nikto",
+    "dirb",
+    "gobuster",
+    "burpsuite",
+    "owasp-zap",
+    "sqlmap"
+  ],
+  "commonUseCases": [
+    "Web应用扫描",
+    "目录爆破",
+    "SQL注入测试",
+    "XSS检测",
+    "Web漏洞评估"
+  ]
+}

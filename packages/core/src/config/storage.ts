@@ -48,6 +48,26 @@ export class Storage {
     return path.join(Storage.getGlobalGeminiDir(), 'commands');
   }
 
+  static getGlobalToolsDir(): string {
+    return path.join(Storage.getGlobalGeminiDir(), 'tools');
+  }
+
+  static getGlobalToolsConfigPath(): string {
+    return path.join(Storage.getGlobalToolsDir(), 'config.json');
+  }
+
+  static getGlobalToolsRegistryPath(): string {
+    return path.join(Storage.getGlobalToolsDir(), 'registry.json');
+  }
+
+  static getGlobalToolsCategoriesDir(): string {
+    return path.join(Storage.getGlobalToolsDir(), 'categories');
+  }
+
+  static getGlobalToolsConfigsDir(): string {
+    return path.join(Storage.getGlobalToolsDir(), 'configs');
+  }
+
   static getGlobalMemoryFilePath(): string {
     return path.join(Storage.getGlobalGeminiDir(), 'memory.md');
   }

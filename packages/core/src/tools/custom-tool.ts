@@ -46,8 +46,8 @@ class CustomToolInvocation extends BaseToolInvocation<CustomToolParams, ToolResu
     const toolConfig = this.toolManager.getToolConfig(toolId);
     if (!toolConfig) {
       return {
-        kind: Kind.Error,
-        text: `工具配置不存在: ${toolId}`,
+        llmContent: `工具配置不存在: ${toolId}`,
+        returnDisplay: `❌ 工具配置不存在: ${toolId}`,
       };
     }
 
@@ -55,8 +55,8 @@ class CustomToolInvocation extends BaseToolInvocation<CustomToolParams, ToolResu
     const validation = this.toolManager.validateParameters(toolId, parameters);
     if (!validation.valid) {
       return {
-        kind: Kind.Error,
-        text: `参数验证失败:\n${validation.errors.join('\n')}`,
+        llmContent: `参数验证失败:\n${validation.errors.join('\n')}`,
+        returnDisplay: `❌ 参数验证失败:\n${validation.errors.join('\n')}`,
       };
     }
 
@@ -64,8 +64,8 @@ class CustomToolInvocation extends BaseToolInvocation<CustomToolParams, ToolResu
     const isInstalled = await this.toolManager.isToolInstalled(toolId);
     if (!isInstalled) {
       return {
-        kind: Kind.Error,
-        text: `工具 ${toolConfig.name} 未安装。请使用 /tools install ${toolId} 安装该工具。`,
+        llmContent: `工具 ${toolConfig.name} 未安装。请使用 /tools install ${toolId} 安装该工具。`,
+        returnDisplay: `❌ 工具 ${toolConfig.name} 未安装。请使用 /tools install ${toolId} 安装该工具。`,
       };
     }
 
@@ -79,15 +79,13 @@ class CustomToolInvocation extends BaseToolInvocation<CustomToolParams, ToolResu
       const result = await this.executeCommand(command, signal, updateOutput);
       
       return {
-        kind: Kind.Success,
-        text: result.stdout,
-        stderr: result.stderr,
-        exitCode: result.exitCode,
+        llmContent: result.stdout || '工具执行完成',
+        returnDisplay: `✅ 工具执行成功\n\n**输出:**\n\`\`\`\n${result.stdout}\n\`\`\`${result.stderr ? `\n\n**错误输出:**\n\`\`\`\n${result.stderr}\n\`\`\`` : ''}\n\n**退出代码:** ${result.exitCode}`,
       };
     } catch (error) {
       return {
-        kind: Kind.Error,
-        text: `工具执行失败: ${error instanceof Error ? error.message : String(error)}`,
+        llmContent: `工具执行失败: ${error instanceof Error ? error.message : String(error)}`,
+        returnDisplay: `❌ 工具执行失败: ${error instanceof Error ? error.message : String(error)}`,
       };
     }
   }
@@ -150,18 +148,31 @@ class CustomToolInvocation extends BaseToolInvocation<CustomToolParams, ToolResu
 }
 
 export class CustomTool extends BaseDeclarativeTool<CustomToolParams, ToolResult> {
-  static override readonly Name = 'custom-tool';
+  static readonly Name = 'custom-tool';
 
   constructor(
     private readonly config: Config,
     private readonly toolManager: CustomToolManager,
     private readonly toolConfig: CustomToolConfig,
   ) {
-    super();
+    super(
+      `custom_tool_${toolConfig.id}`,
+      toolConfig.name,
+      toolConfig.description,
+      Kind.Execute,
+      {}
+    );
   }
 
-  override getFunctionDeclaration(): FunctionDeclaration {
+  override get schema(): FunctionDeclaration {
     // 动态生成参数定义
+    const parametersSchema = {
+      type: 'object' as const,
+      description: '工具参数',
+      properties: {} as Record<string, any>,
+      required: [] as string[],
+    };
+
     const properties: Record<string, any> = {
       toolId: {
         type: 'string',
@@ -172,12 +183,7 @@ export class CustomTool extends BaseDeclarativeTool<CustomToolParams, ToolResult
         description: '使用的模板名称',
         enum: this.toolConfig.templates.map(t => t.name),
       },
-      parameters: {
-        type: 'object',
-        description: '工具参数',
-        properties: {},
-        required: [],
-      },
+      parameters: parametersSchema,
     };
 
     // 根据工具配置生成参数定义
@@ -211,25 +217,25 @@ export class CustomTool extends BaseDeclarativeTool<CustomToolParams, ToolResult
         paramDef.default = param.default;
       }
 
-      properties.parameters.properties[param.name] = paramDef;
+      parametersSchema.properties[param.name] = paramDef;
       
       if (param.required) {
-        properties.parameters.required.push(param.name);
+        parametersSchema.required.push(param.name);
       }
     }
 
     return {
       name: `custom_tool_${this.toolConfig.id}`,
       description: `${this.toolConfig.name} - ${this.toolConfig.description}`,
-      parameters: {
-        type: 'object',
+      parametersJsonSchema: {
+        type: 'object' as const,
         properties,
         required: ['toolId', 'templateName', 'parameters'],
       },
     };
   }
 
-  override createInvocation(params: CustomToolParams) {
+  protected createInvocation(params: CustomToolParams) {
     // 确保toolId正确
     params.toolId = this.toolConfig.id;
     return new CustomToolInvocation(this.config, this.toolManager, params);

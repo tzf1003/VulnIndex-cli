@@ -12,6 +12,7 @@
             <h1>🛠️ 漏洞索隐工具管理后台</h1>
             <nav>
                 <button id="addToolBtn" class="btn btn-primary">添加新工具</button>
+                <button id="importGitHubBtn" class="btn btn-secondary">从 GitHub 导入</button>
                 <a href="/" class="btn btn-secondary">返回首页</a>
             </nav>
         </div>
@@ -115,22 +116,49 @@
                                 </div>
                             </div>
 
-                            <!-- 执行配置 -->
+                            <!-- 文件上传配置 -->
                             <div class="form-section">
-                                <h4>执行配置</h4>
+                                <h4>文件上传</h4>
                                 <div class="form-group">
-                                    <label for="toolCommand">可执行命令 <span class="required">*</span></label>
-                                    <input type="text" id="toolCommand" required>
-                                    <small>例如: nmap</small>
+                                    <label for="toolFiles">上传工具文件</label>
+                                    <input type="file" id="toolFiles" multiple accept=".exe,.zip,.tar.gz,.deb,.rpm,.dmg,.pkg,*">
+                                    <small>支持多个文件、ZIP压缩包等格式</small>
                                 </div>
                                 <div class="form-group">
-                                    <label for="toolCheckCommand">检查命令 <span class="required">*</span></label>
-                                    <input type="text" id="toolCheckCommand" required>
-                                    <small>用于检查工具是否已安装，例如: nmap --version</small>
+                                    <button type="button" id="uploadFilesBtn" class="btn btn-secondary">上传文件</button>
+                                    <div id="uploadedFiles" class="uploaded-files-list">
+                                        <!-- 已上传文件列表 -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 系统特定配置 -->
+                            <div class="form-section">
+                                <h4>系统特定配置</h4>
+                                <div class="form-group">
+                                    <button type="button" id="addSystemConfigBtn" class="btn btn-secondary">添加系统配置</button>
+                                </div>
+                                <div id="systemConfigs" class="system-configs">
+                                    <!-- 系统特定配置列表 -->
                                 </div>
                             </div>
                         </div>
 
+                        <!-- 通用执行配置 -->
+                        <div class="form-section">
+                            <h4>通用执行配置</h4>
+                            <div class="form-group">
+                                <label for="toolCommand">默认命令</label>
+                                <input type="text" id="toolCommand">
+                                <small>默认执行命令，如果没有系统特定配置则使用此命令</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="toolCheckCommand">检查命令</label>
+                                <input type="text" id="toolCheckCommand">
+                                <small>用于检查工具是否已安装</small>
+                            </div>
+                        </div>
+                        
                         <!-- JSON配置编辑器 -->
                         <div class="form-section">
                             <h4>完整配置 (JSON格式)</h4>
@@ -152,6 +180,88 @@
             </div>
         </div>
 
+        <!-- GitHub导入模态框 -->
+        <div id="githubImportModal" class="modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h3>从 GitHub 导入工具</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="github-import-steps">
+                        <!-- 步骤1: 输入GitHub URL -->
+                        <div class="step-section" id="step1">
+                            <h4>步骤 1: 输入 GitHub 仓库地址</h4>
+                            <div class="form-group">
+                                <label for="githubUrl">GitHub URL</label>
+                                <input type="url" id="githubUrl" placeholder="https://github.com/owner/repo">
+                                <small>支持仓库主页、releases页等多种格式</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" id="fetchReleasesBtn" class="btn btn-primary">获取 Releases</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 步骤2: 选择Release版本 -->
+                        <div class="step-section" id="step2" style="display: none;">
+                            <h4>步骤 2: 选择版本</h4>
+                            <div id="releasesContainer">
+                                <!-- 动态加载 releases 列表 -->
+                            </div>
+                        </div>
+                        
+                        <!-- 步骤3: 选择系统类型 -->
+                        <div class="step-section" id="step3" style="display: none;">
+                            <h4>步骤 3: 选择系统类型和下载</h4>
+                            <div id="assetsContainer">
+                                <!-- 动态加载 assets 列表 -->
+                            </div>
+                        </div>
+                        
+                        <!-- 步骤4: 配置工具信息 -->
+                        <div class="step-section" id="step4" style="display: none;">
+                            <h4>步骤 4: 配置工具信息</h4>
+                            <form id="githubToolForm">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="githubToolId">工具ID <span class="required">*</span></label>
+                                        <input type="text" id="githubToolId" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="githubToolName">工具名称 <span class="required">*</span></label>
+                                        <input type="text" id="githubToolName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="githubToolVersion">版本 <span class="required">*</span></label>
+                                        <input type="text" id="githubToolVersion" required readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="githubToolCategory">分类 <span class="required">*</span></label>
+                                        <select id="githubToolCategory" required>
+                                            <!-- 动态加载分类选项 -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="githubToolDescription">描述 <span class="required">*</span></label>
+                                    <textarea id="githubToolDescription" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="githubToolHomepage">官方网站</label>
+                                    <input type="url" id="githubToolHomepage" readonly>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" id="downloadAndSaveBtn" class="btn btn-primary">下载并保存工具</button>
+                                    <button type="button" class="btn btn-secondary" onclick="closeModal('githubImportModal')">取消</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
         <!-- 工具详情查看模态框 -->
         <div id="viewToolModal" class="modal">
             <div class="modal-content modal-large">
@@ -167,6 +277,14 @@
             </div>
         </div>
     </main>
+    
+    <!-- 进度指示器 -->
+    <div id="progressIndicator" class="progress-indicator" style="display: none;">
+        <div class="progress-content">
+            <div class="loading"></div>
+            <span id="progressText">正在处理...</span>
+        </div>
+    </div>
 
     <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
 </body>

@@ -6,6 +6,8 @@
 
 // Export config
 export * from './config/config.js';
+export * from './config/custom-tool-manager.js';
+export * from './config/global-tools-manager.js';
 
 // Export Core Logic
 export * from './core/client.js';

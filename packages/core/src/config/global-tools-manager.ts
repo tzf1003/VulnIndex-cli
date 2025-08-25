@@ -82,7 +82,7 @@ export class GlobalToolsManager {
   private registry: ToolsRegistry | null = null;
   private toolConfigs: Map<string, LocalToolConfig> = new Map();
 
-  constructor(private readonly config: Config) {
+  constructor(_config: Config) {
     this.globalToolsDir = Storage.getGlobalToolsDir();
     this.configPath = Storage.getGlobalToolsConfigPath();
     this.registryPath = Storage.getGlobalToolsRegistryPath();
